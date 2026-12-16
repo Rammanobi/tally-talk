@@ -1,0 +1,35 @@
+Invoice no,Invoice date,Event date,Client,Billed by outlet,Pax,Rate per plate,Gross,Discount,Net,GST @5%,Invoice total,Credit days,Due date,Amount received,Received on,Balance,Status
+NO/CAT/260101,03-Sep-2026,01-Sep-2026,Brightpath Analytics Pvt Ltd,Koramangala,150,420,"63,000.00",-,"63,000.00","3,150.00","66,150.00",30,03-Oct-2026,"66,150.00",28-Sep-2026,-,Paid
+NO/CAT/260102,03-Sep-2026,03-Sep-2026,Orion Fintech Solutions,Koramangala,200,650,"130,000.00",-,"130,000.00","6,500.00","136,500.00",30,03-Oct-2026,"136,500.00",10-Oct-2026,-,Paid
+NO/CAT/260103,07-Sep-2026,07-Sep-2026,Greenleaf International School,Koramangala,80,520,"41,600.00",-,"41,600.00","2,080.00","43,680.00",45,22-Oct-2026,"43,680.00",01-Nov-2026,-,Paid
+NO/CAT/260104,10-Sep-2026,08-Sep-2026,Kavya Weddings & Events,Whitefield,200,450,"90,000.00","4,500.00","85,500.00","4,275.00","89,775.00",45,25-Oct-2026,"89,775.00",27-Oct-2026,-,Paid
+NO/CAT/260105,10-Sep-2026,09-Sep-2026,Sunrise Meadows Apartment RWA,Whitefield,200,520,"104,000.00",-,"104,000.00","5,200.00","109,200.00",45,25-Oct-2026,"54,600.00",03-Nov-2026,"54,600.00",Part paid
+NO/CAT/260106,14-Sep-2026,12-Sep-2026,TechNova Labs LLP,Koramangala,150,650,"97,500.00",-,"97,500.00","4,875.00","102,375.00",30,14-Oct-2026,"102,375.00",26-Oct-2026,-,Paid
+NO/CAT/260107,19-Sep-2026,17-Sep-2026,Infynet Systems India,Whitefield,80,650,"52,000.00","4,160.00","47,840.00","2,392.00","50,232.00",30,19-Oct-2026,"50,232.00",14-Oct-2026,-,Paid
+NO/CAT/260108,22-Sep-2026,21-Sep-2026,Lotus Diagnostics,Koramangala,60,580,"34,800.00","2,784.00","32,016.00","1,600.80","33,616.80",15,07-Oct-2026,"33,616.80",06-Oct-2026,-,Paid
+NO/CAT/260109,30-Sep-2026,28-Sep-2026,Bluepeak Realty,Jayanagar,120,580,"69,600.00",-,"69,600.00","3,480.00","73,080.00",15,15-Oct-2026,"36,500.00",19-Oct-2026,"36,580.00",Part paid
+NO/CAT/260110,02-Oct-2026,30-Sep-2026,Indus Valley Club,Koramangala,200,380,"76,000.00",-,"76,000.00","3,800.00","79,800.00",30,01-Nov-2026,-,,"79,800.00",Overdue
+NO/CAT/260111,04-Oct-2026,02-Oct-2026,Brightpath Analytics Pvt Ltd,Jayanagar,150,420,"63,000.00","3,150.00","59,850.00","2,992.50","62,842.50",30,03-Nov-2026,"31,400.00",14-Nov-2026,"31,442.50",Part paid
+NO/CAT/260112,04-Oct-2026,03-Oct-2026,Orion Fintech Solutions,Whitefield,120,450,"54,000.00",-,"54,000.00","2,700.00","56,700.00",45,18-Nov-2026,"56,700.00",23-Nov-2026,-,Paid
+NO/CAT/260113,08-Oct-2026,06-Oct-2026,Greenleaf International School,Koramangala,100,650,"65,000.00",-,"65,000.00","3,250.00","68,250.00",30,07-Nov-2026,"68,250.00",05-Nov-2026,-,Paid
+NO/CAT/260114,09-Oct-2026,07-Oct-2026,Kavya Weddings & Events,Koramangala,400,520,"208,000.00","10,400.00","197,600.00","9,880.00","207,480.00",30,08-Nov-2026,"207,480.00",17-Nov-2026,-,Paid
+NO/CAT/260115,19-Oct-2026,18-Oct-2026,Sunrise Meadows Apartment RWA,Whitefield,150,420,"63,000.00","5,040.00","57,960.00","2,898.00","60,858.00",30,18-Nov-2026,"60,858.00",29-Nov-2026,-,Paid
+NO/CAT/260116,20-Oct-2026,19-Oct-2026,TechNova Labs LLP,Koramangala,120,380,"45,600.00",-,"45,600.00","2,280.00","47,880.00",45,04-Dec-2026,-,,"47,880.00",Not due
+NO/CAT/260117,23-Oct-2026,23-Oct-2026,Infynet Systems India,Indiranagar,250,420,"105,000.00",-,"105,000.00","5,250.00","110,250.00",30,22-Nov-2026,-,,"110,250.00",Overdue
+NO/CAT/260118,25-Oct-2026,24-Oct-2026,Lotus Diagnostics,Indiranagar,400,520,"208,000.00",-,"208,000.00","10,400.00","218,400.00",30,24-Nov-2026,"218,400.00",30-Nov-2026,-,Paid
+NO/CAT/260119,28-Oct-2026,26-Oct-2026,Bluepeak Realty,Indiranagar,80,580,"46,400.00","2,320.00","44,080.00","2,204.00","46,284.00",30,27-Nov-2026,-,,"46,284.00",Overdue
+NO/CAT/260120,29-Oct-2026,27-Oct-2026,Indus Valley Club,Whitefield,200,650,"130,000.00",-,"130,000.00","6,500.00","136,500.00",45,13-Dec-2026,-,,"136,500.00",Not due
+NO/CAT/260121,29-Oct-2026,28-Oct-2026,Kavya Weddings & Events,Koramangala,200,420,"84,000.00",-,"84,000.00","4,200.00","88,200.00",30,28-Nov-2026,-,,"88,200.00",Overdue
+NO/CAT/260122,29-Oct-2026,29-Oct-2026,Sunrise Meadows Apartment RWA,Jayanagar,120,450,"54,000.00","2,700.00","51,300.00","2,565.00","53,865.00",30,28-Nov-2026,"53,865.00",25-Nov-2026,-,Paid
+NO/CAT/260123,01-Nov-2026,30-Oct-2026,Infynet Systems India,Koramangala,120,580,"69,600.00","5,568.00","64,032.00","3,201.60","67,233.60",30,01-Dec-2026,-,,"67,233.60",Not due
+NO/CAT/260124,07-Nov-2026,06-Nov-2026,Lotus Diagnostics,Whitefield,200,380,"76,000.00",-,"76,000.00","3,800.00","79,800.00",30,07-Dec-2026,-,,"79,800.00",Not due
+NO/CAT/260125,07-Nov-2026,07-Nov-2026,TechNova Labs LLP,Indiranagar,300,380,"114,000.00","5,700.00","108,300.00","5,415.00","113,715.00",15,22-Nov-2026,"113,715.00",19-Nov-2026,-,Paid
+NO/CAT/260126,13-Nov-2026,13-Nov-2026,Infynet Systems India,Koramangala,150,380,"57,000.00",-,"57,000.00","2,850.00","59,850.00",15,28-Nov-2026,"59,850.00",24-Nov-2026,-,Paid
+NO/CAT/260127,14-Nov-2026,14-Nov-2026,Infynet Systems India,Jayanagar,300,650,"195,000.00","9,750.00","185,250.00","9,262.50","194,512.50",30,14-Dec-2026,-,,"194,512.50",Not due
+NO/CAT/260128,17-Nov-2026,17-Nov-2026,TechNova Labs LLP,Koramangala,60,650,"39,000.00",-,"39,000.00","1,950.00","40,950.00",30,17-Dec-2026,-,,"40,950.00",Not due
+NO/CAT/260129,20-Nov-2026,20-Nov-2026,Lotus Diagnostics,Koramangala,100,420,"42,000.00","3,360.00","38,640.00","1,932.00","40,572.00",15,05-Dec-2026,-,,"40,572.00",Not due
+NO/CAT/260130,21-Nov-2026,21-Nov-2026,Infynet Systems India,Indiranagar,300,380,"114,000.00",-,"114,000.00","5,700.00","119,700.00",15,06-Dec-2026,-,,"119,700.00",Not due
+NO/CAT/260131,23-Nov-2026,23-Nov-2026,Orion Fintech Solutions,Jayanagar,100,650,"65,000.00","5,200.00","59,800.00","2,990.00","62,790.00",30,23-Dec-2026,-,,"62,790.00",Not due
+NO/CAT/260132,28-Nov-2026,27-Nov-2026,Sunrise Meadows Apartment RWA,Whitefield,150,380,"57,000.00","4,560.00","52,440.00","2,622.00","55,062.00",30,28-Dec-2026,-,,"55,062.00",Not due
+NO/CAT/260133,30-Nov-2026,28-Nov-2026,Lotus Diagnostics,Whitefield,200,380,"76,000.00","6,080.00","69,920.00","3,496.00","73,416.00",30,30-Dec-2026,-,,"73,416.00",Not due
+NO/CAT/260134,01-Dec-2026,29-Nov-2026,Infynet Systems India,Whitefield,80,650,"52,000.00",-,"52,000.00","2,600.00","54,600.00",15,16-Dec-2026,-,,"54,600.00",Not due

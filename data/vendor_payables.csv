@@ -1,0 +1,54 @@
+As of,30-Nov-2026
+
+Vendor ID,Vendor name,Category,Credit days,No. of bills,Invoiced,Paid,Outstanding,Not yet due,Overdue 1-30 days,Overdue 31-60 days,Overdue 61-90 days,Overdue 90+ days
+V001,Manjunatha Fruits & Vegetables Enterprises,Vegetables & Fruits,7,3,"152,070.00","152,070.00",-,-,-,-,-,-
+V002,Basaveshwara Dairy Agencies Co.,Dairy,45,3,"143,230.50","51,754.50","91,476.00","91,476.00",-,-,-,-
+V003,Green Valley Poultry Farms Agencies,Meat & Poultry,-,3,"313,350.00","256,330.00","57,020.00",-,-,-,"57,020.00",-
+V004,Malnad Oil Mills Pvt Ltd,Groceries & Staples,15,3,"525,262.50","196,696.50","328,566.00","230,422.50","98,143.50",-,-,-
+V005,Sri Ganesh Paper Products Traders,Packaging,7,3,"179,242.00","179,242.00",-,-,-,-,0.00,-
+V006,Sri Lakshmi Fuel Services Pvt Ltd,LPG / Fuel,-,3,"188,977.00","96,958.80","92,018.20",-,-,"33,938.60","58,079.60",-
+V007,Srinivasa Cleaning Supplies & Sons,Cleaning & Housekeeping,-,3,"42,775.00","34,086.60","8,688.40",-,-,-,"8,688.40",-
+V008,Om Sai Engineering Services,Equipment & Maintenance,30,3,"183,667.00","128,065.40","55,601.60","55,601.60",(0.00),-,-,-
+V009,Sri Renuka Beverages Traders,Beverages,45,3,"193,791.40","151,535.60","42,255.80","42,255.80",0.00,-,-,-
+V010,Navaratna Bakers Pvt Ltd,Bakery,30,3,"50,263.50","12,558.00","37,705.50","26,911.50","10,794.00",-,-,-
+V011,Srinivasa Fruits & Vegetables Traders,Vegetables & Fruits,15,3,"193,530.00","124,830.00","68,700.00","68,700.00",-,-,-,-
+V012,Basaveshwara Milk Distributors Agencies,Dairy,7,3,"327,138.00","327,138.00",-,-,-,-,-,-
+V013,Hoysala Meat Suppliers Pvt Ltd,Meat & Poultry,30,3,"300,690.00","174,200.00","126,490.00","126,490.00",-,-,-,-
+V014,Ashirwad Oil Mills & Sons,Groceries & Staples,45,3,"779,835.00","283,689.00","496,146.00","496,146.00",-,-,-,-
+V015,Srinivasa Paper Products,Packaging,30,3,"150,933.80","96,052.00","54,881.80",-,-,"54,881.80",-,-
+V016,Ashirwad Gas Agencies Pvt Ltd,LPG / Fuel,-,3,"160,763.20","116,796.40","43,966.80",-,(0.00),-,"43,966.80",-
+V017,Green Valley Hygiene Solutions Enterprises,Cleaning & Housekeeping,30,3,"40,415.00","21,074.40","19,340.60","15,965.40",-,"3,375.20",-,-
+V018,Deccan Refrigeration Works Co.,Equipment & Maintenance,45,3,"125,009.20","31,305.40","93,703.80",-,"93,703.80",-,-,-
+V019,Banashankari Cold Drinks Agencies Traders,Beverages,7,3,"169,566.00","169,566.00",-,-,-,-,-,-
+V020,Sri Lakshmi Bakers Traders,Bakery,7,3,"57,456.00","15,571.50","41,884.50",-,"15,655.50","26,229.00",-,-
+V021,Sri Krishna Fresh Veg Suppliers Traders,Vegetables & Fruits,7,3,"243,710.00","243,710.00",-,-,-,-,-,-
+V022,Sri Renuka Dairy Products Agencies,Dairy,30,3,"288,970.50",-,"288,970.50","180,463.50","108,507.00",-,-,-
+V023,Banashankari Chicken Centre Co.,Meat & Poultry,7,3,"272,190.00","272,190.00",-,-,-,-,-,-
+V024,Vinayaka Provision Stores Agencies,Groceries & Staples,7,3,"691,267.50","691,267.50",-,-,-,-,-,-
+V025,Banashankari Paper Products,Packaging,-,3,"136,962.60","57,913.00","79,049.60",-,"60,038.40",-,"19,011.20",-
+V026,Basaveshwara Gas Agencies Agencies,LPG / Fuel,-,3,"162,167.40","114,766.80","47,400.60",-,"47,400.60",-,-,-
+V027,Srinivasa Cleaning Supplies Pvt Ltd,Cleaning & Housekeeping,30,3,"71,425.40","28,473.40","42,952.00","21,405.20","21,546.80",-,-,-
+V028,Sri Lakshmi Engineering Services,Equipment & Maintenance,7,3,"94,305.60","59,236.00","35,069.60",-,(0.00),-,"35,069.60",-
+V029,Srinivasa Beverages Co.,Beverages,-,3,"235,728.60","204,676.80","31,051.80",-,(0.00),-,"31,051.80",-
+V030,Shree Balaji Bakery Supplies Traders,Bakery,30,3,"81,732.00","31,042.00","50,690.00","35,637.00",-,"15,053.00",-,-
+V031,Sai Durga Vegetables Pvt Ltd,Vegetables & Fruits,-,3,"136,970.00","63,190.00","73,780.00","73,780.00",-,-,-,-
+V032,Shree Balaji Milk Distributors Traders,Dairy,15,3,"214,851.00","122,125.50","92,725.50","92,725.50",-,-,-,-
+V033,Sri Lakshmi Poultry Farms Traders,Meat & Poultry,30,3,"290,930.00","238,480.00","52,450.00",-,-,"52,450.00",-,-
+V034,Om Sai Wholesale Traders Agencies,Groceries & Staples,7,3,"641,907.00","223,681.50","418,225.50","276,139.50","142,086.00",-,-,-
+V035,Green Valley Plastics Traders,Packaging,45,3,"143,960.00","42,491.80","101,468.20","101,468.20",-,-,-,-
+V036,Vinayaka Fuel Services,LPG / Fuel,15,3,"103,722.00","57,010.40","46,711.60",-,"31,836.40","14,875.20",-,-
+V037,Shree Balaji Cleaning Supplies Co.,Cleaning & Housekeeping,7,3,"49,265.00","49,265.00",-,-,-,-,(0.00),-
+V038,Raghavendra Refrigeration Works Traders,Equipment & Maintenance,30,3,"146,544.20","49,319.60","97,224.60","68,038.80","29,185.80",-,-,-
+V039,Annapoorna Beverages Traders,Beverages,-,3,"190,204.20","166,655.80","23,548.40",-,-,-,"23,548.40",-
+V040,Amma Bakers & Sons,Bakery,-,3,"88,231.50","88,231.50",-,-,-,-,-,-
+V041,Kaveri Fruits & Vegetables Enterprises,Vegetables & Fruits,15,3,"177,110.00","165,610.00","11,500.00",-,"11,500.00",-,-,-
+V042,Tirumala Dairy Agencies,Dairy,7,3,"216,468.00","45,160.50","171,307.50","74,203.50",-,"97,104.00",-,-
+V043,Amma Meat Suppliers Pvt Ltd,Meat & Poultry,30,3,"385,520.00","152,550.00","232,970.00","59,180.00","173,790.00",-,-,-
+V044,Raghavendra Rice Traders Pvt Ltd,Groceries & Staples,-,3,"643,030.50","495,096.00","147,934.50",-,"147,934.50",-,-,-
+V045,Vinayaka Packaging Enterprises,Packaging,7,3,"250,820.80","168,834.40","81,986.40",-,"81,986.40",(0.00),-,-
+V046,Green Valley Gas Agencies Agencies,LPG / Fuel,7,3,"117,941.00","85,845.00","32,096.00",-,"32,096.00",-,-,-
+V047,Nandi Cleaning Supplies Enterprises,Cleaning & Housekeeping,45,3,"43,093.60",-,"43,093.60","17,629.20","25,464.40",-,-,-
+V048,Venkateshwara Refrigeration Works Pvt Ltd,Equipment & Maintenance,30,3,"112,631.00","45,595.20","67,035.80","67,035.80",-,(0.00),-,-
+V049,Green Valley Beverages,Beverages,30,3,"208,222.80",-,"208,222.80","129,457.80","78,765.00",-,-,-
+V050,Sri Krishna Bakers & Sons,Bakery,30,3,"75,306.00",-,"75,306.00",-,"46,788.00","28,518.00",-,-
+Total,,,,150,"10,793,153.30","6,581,937.80","4,211,215.50","2,351,132.80","1,257,222.10","326,424.80","276,435.80",-

@@ -1,0 +1,44 @@
+"Namma Oota Kitchens - summary (dummy data), INR"
+
+Net sales by outlet
+Outlet,Sep-2026,Oct-2026,Nov-2026,Total
+Koramangala,"2,690,561","2,910,851","2,401,319","8,002,731"
+Indiranagar,"2,147,876","2,733,391","2,348,949","7,230,216"
+HSR Layout,"1,734,516","1,890,791","1,691,331","5,316,638"
+Whitefield,"2,143,881","2,329,601","2,112,122","6,585,604"
+Jayanagar,"1,876,288","2,111,382","2,054,534","6,042,204"
+JP Nagar,"1,540,007","1,677,123","1,510,289","4,727,419"
+Malleshwaram,"1,588,498","1,785,812","1,595,733","4,970,043"
+Electronic City,"857,022","936,168","874,074","2,667,264"
+Total,"14,578,649","16,375,119","14,588,351","45,542,119"
+
+Net sales by channel
+Channel,Sep-2026,Oct-2026,Nov-2026,Total
+Dine-in,"6,208,435","6,859,651","5,998,069","19,066,155"
+Takeaway,"2,008,414","2,157,938","1,916,267","6,082,619"
+Swiggy,"2,990,439","3,307,497","3,115,930","9,413,866"
+Zomato,"2,624,305","2,883,611","2,705,735","8,213,651"
+Catering,"747,056","1,166,422","852,350","2,765,828"
+Total,"14,578,649","16,375,119","14,588,351","45,542,119"
+
+Purchases by location (invoice total incl. GST)
+Bill to,Invoices,Invoice total,Paid,Balance due
+Koramangala,17,"847,380","617,240","230,141"
+Indiranagar,8,"377,888","154,836","223,052"
+HSR Layout,9,"621,312","341,424","279,888"
+Whitefield,11,"575,416","285,432","289,984"
+Jayanagar,14,"755,225","373,607","381,617"
+JP Nagar,10,"606,580","278,585","327,995"
+Malleshwaram,23,"913,921","511,184","402,737"
+Electronic City,15,"813,913","513,689","300,224"
+Central Kitchen - Bommasandra,31,"3,685,676","2,826,453","859,223"
+Staff Canteen (CK),12,"1,595,842","679,488","916,355"
+Total,150,"10,793,153","6,581,938","4,211,216"
+
+Open balances as of 30 Nov 2026
+Item,Amount
+Vendor payables outstanding,"4,211,215.50"
+Catering receivable,"1,420,172.60"
+Aggregator payouts not yet received,"1,118,173.11"
+Aggregator short receipts,"15,710.00"
+Bank closing balance,"19,165,031.95"
