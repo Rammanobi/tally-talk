@@ -9,20 +9,32 @@ OPENAI_STYLE = (("GROQ_API_KEY", "https://api.groq.com/openai/v1/audio/transcrip
                 ("OPENAI_API_KEY", "https://api.openai.com/v1/audio/transcriptions", "whisper-1"))
 
 
+def gemini(audio):
+    from google import genai
+    from google.genai import types
+    client = genai.Client(api_key=env("GEMINI_API_KEY"))
+    out = client.models.generate_content(
+        model=env("STT_MODEL") or "gemini-3.5-flash-lite",
+        contents=[PROMPT, types.Part.from_bytes(data=audio, mime_type="audio/ogg")])
+    return (out.text or "").strip()
+
+
+def openai_style(key, url, model, audio):
+    r = httpx.post(url, headers={"Authorization": f"Bearer {env(key)}"},
+                   data={"model": env("STT_MODEL") or model, "prompt": PROMPT[PROMPT.index("The speaker"):PROMPT.index(" Reply")]},
+                   files={"file": ("note.ogg", audio, "audio/ogg")}, timeout=60)
+    r.raise_for_status()
+    return r.json()["text"].strip()
+
+
 def transcribe(audio):
+    """Groq, then OpenAI, then Gemini; a key that fails is skipped."""
+    tries = [lambda k=k, u=u, m=m: openai_style(k, u, m, audio) for k, u, m in OPENAI_STYLE if env(k)]
     if env("GEMINI_API_KEY"):
-        from google import genai
-        from google.genai import types
-        client = genai.Client(api_key=env("GEMINI_API_KEY"))
-        out = client.models.generate_content(
-            model=env("STT_MODEL") or env("LLM_MODEL") or "gemini-3.5-flash-lite",
-            contents=[PROMPT, types.Part.from_bytes(data=audio, mime_type="audio/ogg")])
-        return (out.text or "").strip()
-    for key, url, model in OPENAI_STYLE:
-        if env(key):
-            r = httpx.post(url, headers={"Authorization": f"Bearer {env(key)}"},
-                           data={"model": env("STT_MODEL") or model}, files={"file": ("note.ogg", audio, "audio/ogg")},
-                           timeout=60)
-            r.raise_for_status()
-            return r.json()["text"].strip()
-    raise RuntimeError("no speech-to-text key")
+        tries.append(lambda: gemini(audio))
+    for attempt in tries:
+        try:
+            return attempt()
+        except Exception as e:
+            print("speech to text failed:", type(e).__name__, getattr(e, "code", ""), flush=True)
+    raise RuntimeError("no working speech-to-text key")

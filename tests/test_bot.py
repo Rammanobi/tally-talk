@@ -68,6 +68,12 @@ class Questions(unittest.TestCase):
         self.assertEqual(method, "sendDocument")
         self.assertTrue(files["document"][1].startswith(b"%PDF"))
 
+    def test_several_questions_in_one_message(self):
+        reply = self.chat.say(f"{ZOMATO}\nand for Indiranagar?\n{VENDORS}\n{BEST}\nsend me that as pdf")
+        for part in ("Rs 23,00,066.65", "(Indiranagar)", "Unpaid: Rs 42,11,215.50", "Best outlet in Nov-2026"):
+            self.assertIn(part, reply)
+        self.assertEqual(self.chat.sent[-1][0], "sendDocument")
+
     def test_rate_limit(self):
         for _ in range(bot.PER_MINUTE):
             self.chat.say("/help")

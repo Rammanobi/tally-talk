@@ -77,6 +77,20 @@ def send_pdf(api, db, chat_id):
     api("sendDocument", chat_id=chat_id, files={"document": ("answer.pdf", make_pdf(question, answer), "application/pdf")})
 
 
+def split_questions(text):
+    """Several questions typed one per line are answered one by one (two or more lines must end with "?")."""
+    lines = [line.strip() for line in text.splitlines() if line.strip()]
+    return lines[:6] if sum(line.endswith("?") for line in lines) > 1 else [text]
+
+
+def reply_to(text, db, chat_id, api, llm):
+    if re.fullmatch(r"/?(send (me )?(it |that )?(as )?(a )?)?pdf( please)?[.!]?", text, re.I):
+        return send_pdf(api, db, chat_id)
+    send_long(api, chat_id, agent.respond(db, chat_id, text, llm=llm))
+    if re.search(r"\bpdf\b", text, re.I):
+        send_pdf(api, db, chat_id)
+
+
 def handle(update, db, api, download, llm=None, transcribe=voice.transcribe):
     message = update.get("message") or {}
     chat_id = str(message.get("chat", {}).get("id", ""))
@@ -107,11 +121,8 @@ def handle(update, db, api, download, llm=None, transcribe=voice.transcribe):
     if command == "/forget":
         done = rest.strip().isdigit() and memory.forget(db, chat_id, int(rest))
         return api("sendMessage", chat_id=chat_id, text="Forgotten." if done else "Use /forget <number from /memory>")
-    if re.fullmatch(r"/?(send (me )?(it |that )?(as )?(a )?)?pdf( please)?[.!]?", text, re.I):
-        return send_pdf(api, db, chat_id)
-    send_long(api, chat_id, agent.respond(db, chat_id, text, llm=llm))
-    if re.search(r"\bpdf\b", text, re.I):
-        send_pdf(api, db, chat_id)
+    for question in split_questions(text):
+        reply_to(question, db, chat_id, api, llm)
 
 
 def main():

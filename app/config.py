@@ -1,4 +1,4 @@
-"""Keys and settings from the environment or the .env file next to the code. Values are never printed."""
+"""Keys and settings from the .env file next to the code, else the environment. Values are never printed."""
 import os
 import pathlib
 
@@ -6,13 +6,13 @@ ENV_FILE = pathlib.Path(__file__).resolve().parent.parent / ".env"
 
 
 def env(name):
-    if os.environ.get(name):
-        return os.environ[name]
     if ENV_FILE.exists():
         for line in ENV_FILE.read_text(encoding="utf-8-sig").splitlines():
             if line.startswith(name + "="):
-                return line.split("=", 1)[1].strip().strip('"')
-    return ""
+                value = line.split("=", 1)[1].strip().strip('"')
+                if value:
+                    return value
+    return os.environ.get(name, "")
 
 
 def llm():
