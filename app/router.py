@@ -173,12 +173,22 @@ def keyword_choice(text, previous):
                   worst=bool(re.search(r"\b(worst|lowest|weakest)\b", low)), by_orders="orders" in low)
 
 
+CASH_WHAT_IF = (r"(happens?|effect|impact|left|remain\w*).*\b(cash|bank|balance)\b"
+                r"|\b(cash|bank|balance)\b.*\b(if|after)\b.*\bpa(y|id|ying)\b|\bif we pa(y|id)\b.*\b(cash|bank|balance)\b")
+
+CASH_SHORT = r"\bcash\b.*\b(short|shortage|mismatch|difference)\b|\b(short|shortage|mismatch|difference)\b.*\bcash\b"
+
+
 def choose(text, previous, llm=None, facts="none", summary="none", feedback=""):
     if previous and re.search(MORE_PLEASE, text.lower()):     # same question again, in full
         return Choice(**{**previous, "detail": True})
     why = outside_data(text)                                    # checked in code, whatever the model says
     if why:
         return Choice(unsupported=why)
+    if re.search(CASH_WHAT_IF, text.lower()) and not _outlets(text):
+        return Choice(tool="cash_position", detail=True)        # "what happens to cash if we pay them?"
+    if re.search(CASH_SHORT, text.lower()):                     # closing mismatches, not the bank balance
+        return keyword_choice(text, previous)
     if llm is not None:
         try:
             system = SYSTEM.format(outlets=", ".join(tools._outlet_names()), previous=previous or "none",

@@ -60,7 +60,7 @@ def _payables(r, a):
         return [f"Nothing {'overdue' if late else 'unpaid'}{where} for this."]
     head = f"{'Overdue' if late else 'Unpaid'}{where}: {rs(f['outstanding'])} to {f['vendors']} vendors on {f['bills']} bills."
     lines = [head] + ([] if late else [f"Of this, {rs(f['overdue'])} is overdue."])
-    return lines + [f"{x['vendor']}: {rs(x['outstanding'])}" + (f" (overdue {rs(x['overdue'])})" if x["overdue"] else "")
+    return lines + [f"{x['vendor']}: {rs(x['outstanding'])}" + (f" (overdue {rs(x['overdue'])})" if x["overdue"] and not late else "")
                     for x in r["rows"]]
 
 
@@ -100,7 +100,7 @@ def _differences(r, a):
              f"({f['days_listed']} outlet-days listed):",
              f"Cash {rs(f['cash_difference'])}, UPI {rs(f['upi_difference'])}, net {rs(f['net_difference'])}."]
     if len(r["rows"]) > 1:
-        lines = [f"Largest cash shortage: {f['worst_outlet']}, {rs(f['worst_cash'])}."] + lines + \
+        lines = [f"Largest cash shortage: {f['worst_outlet']}, {rs(abs(f['worst_cash']))} short."] + lines + \
             [f"{x['outlet']}: cash {rs(x['cash'])}, net {rs(x['net'])}" for x in r["rows"]]
     return lines
 

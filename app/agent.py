@@ -35,7 +35,8 @@ def route(s):
 def check_coverage(s):
     """Ask the verifier; if something was missed, route once more, and say so if it still is."""
     c, llm = s["choice"], s.get("llm")
-    if llm is None or c.unsupported or c.tool == "none":
+    decided_in_code = c.tool == "cash_position" and c.detail          # that answer already covers both halves
+    if llm is None or c.unsupported or c.tool == "none" or decided_in_code:
         return {"doubt": False}
     previous = memory.slots(s["db"], s["chat_id"])
     missed = verify.check(llm, s["text"], previous, c)

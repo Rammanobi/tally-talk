@@ -140,12 +140,25 @@ class EdgeCases(unittest.TestCase):
 
     def test_worst_cash_shortage_names_the_outlet(self):
         reply = Chat().say("Which outlet had the worst cash shortage last month?")
-        self.assertIn("Largest cash shortage: Electronic City, -Rs 10,067.", reply)
+        self.assertIn("Largest cash shortage: Electronic City, Rs 10,067 short.", reply)
 
     def test_every_missing_thing_is_named(self):
         reply = Chat().say("What were sales in December? Also how many 5-star ratings did we get?")
         self.assertIn("September to November", reply)
         self.assertIn("no ratings", reply)
+
+    def test_cash_what_if_gives_the_balance_even_if_the_model_picks_vendors(self):
+        llm = mock.Mock()
+        llm.with_structured_output.return_value.invoke.return_value = router.Choice(tool="vendor_payables")
+        reply = Chat().say("Which vendors are overdue, and what happens to cash if we pay them all this week?", llm=llm)
+        for part in ("Rs 1,91,65,031.95", "Rs 1,73,04,949.25", "Amma Meat Suppliers"):
+            self.assertIn(part, reply)
+
+    def test_cash_shortage_does_not_depend_on_the_model(self):
+        llm = mock.Mock()
+        llm.with_structured_output.return_value.invoke.return_value = router.Choice(unsupported="no such data")
+        reply = Chat().say("Which outlet had the worst cash shortage last month?", llm=llm)
+        self.assertIn("Electronic City, Rs 10,067 short", reply)
 
     def test_verifier_reroutes_and_never_blocks(self):
         llm = mock.Mock()

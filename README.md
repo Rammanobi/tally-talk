@@ -102,6 +102,19 @@ Needs Python 3.11 or newer.
 `TELEGRAM_BOT_TOKEN` is required. The AI key can be DeepSeek, Gemini or OpenAI. Voice notes need a Groq, OpenAI or
 Gemini key. The live bot runs on Railway with the start command `python -m app.bot`.
 
+## How I build
+
+I follow the same five steps for anything I build: brief, plan, slice, test each slice, report.
+
+```mermaid
+flowchart LR
+    A["1. Brief<br/>what, for whom, the rules"] --> B["2. Plan<br/>architecture and data flow"]
+    B --> C["3. Slice<br/>small pieces, one at a time"]
+    C --> D["4. Test<br/>tests and edge cases per slice"]
+    D --> E["5. Report<br/>what passed, what did not"]
+    E -->|next slice| C
+```
+
 ## How it was built
 
 I designed the solution: the product idea, the architecture and the memory design pattern, building on the chat memory
