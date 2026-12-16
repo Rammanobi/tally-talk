@@ -3,7 +3,7 @@ import re
 import unittest
 from unittest import mock
 
-from app import agent, bot, memory, router
+from app import agent, bot, memory, router, verify
 
 ZOMATO = "How much did Zomato pay us in October, and does it match our sales?"
 VENDORS = "Which vendors haven't we paid, and how much do we owe them?"
@@ -74,6 +74,17 @@ class Questions(unittest.TestCase):
             self.assertIn(part, reply)
         self.assertEqual(self.chat.sent[-1][0], "sendDocument")
 
+    def test_short_answer_unless_more_is_asked(self):
+        short = self.chat.say("How much did Zomato pay us in October month?")
+        self.assertIn("Rs 23,00,066.65", short)
+        self.assertNotIn("commission", short)
+        self.assertLess(len(short.splitlines()), 6)
+        full = self.chat.say("details")
+        self.assertIn("commission", full)
+        self.assertNotIn("2. Indiranagar", self.chat.say(BEST))
+        self.assertIn("2. Indiranagar", self.chat.say("show me the full ranking"))
+        self.assertNotIn("overdue", self.chat.say("what is our bank balance?").lower())
+
     def test_rate_limit(self):
         for _ in range(bot.PER_MINUTE):
             self.chat.say("/help")
@@ -119,6 +130,31 @@ class Numbers(unittest.TestCase):
             body = reply.TEMPLATES[name](result, args)
             for amount in re.findall(r"-?Rs [\d,]*\d(?:\.\d\d)?", "\n".join(body)):
                 self.assertIn(amount, known, name)
+
+
+class EdgeCases(unittest.TestCase):
+    def test_named_catering_client_only(self):
+        reply = Chat().say("Infynet ne kitna dena hai catering ka?")
+        self.assertIn("Infynet Systems India: outstanding Rs 5,46,296.10 on 5 invoices; Rs 1,10,250 is past due", reply)
+        self.assertNotIn("Indus Valley", reply)
+
+    def test_worst_cash_shortage_names_the_outlet(self):
+        reply = Chat().say("Which outlet had the worst cash shortage last month?")
+        self.assertIn("Largest cash shortage: Electronic City, -Rs 10,067.", reply)
+
+    def test_every_missing_thing_is_named(self):
+        reply = Chat().say("What were sales in December? Also how many 5-star ratings did we get?")
+        self.assertIn("September to November", reply)
+        self.assertIn("no ratings", reply)
+
+    def test_verifier_reroutes_and_never_blocks(self):
+        llm = mock.Mock()
+        first, second = router.Choice(tool="sales"), router.Choice(tool="outlet_ranking", month="Nov-2026")
+        llm.with_structured_output.return_value.invoke.side_effect = [
+            first, verify.Check(covered=False, missed="best outlet"), second, verify.Check()]
+        reply = Chat().say(BEST, llm=llm)
+        self.assertIn("Koramangala", reply)
+        self.assertNotIn("Please check", reply)
 
 
 class ReviewFindings(unittest.TestCase):
@@ -168,7 +204,7 @@ class ReviewFindings(unittest.TestCase):
 
     def test_catering_and_gstin(self):
         self.has(self.ask("Catering sales in October"), "Catering, Oct-2026: net sales Rs 11,66,422")
-        self.has(self.ask("What's the catering outstanding?"), "Catering clients owe")
+        self.has(self.ask("What's the catering outstanding?"), "Catering clients: outstanding")
         self.has(self.ask("Bills without GSTIN"), "no GSTIN")
 
 

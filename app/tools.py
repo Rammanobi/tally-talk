@@ -160,9 +160,9 @@ def aggregator_by_outlet(name, month):
                    ["Gap = order value covered by payouts dated in the month, minus money received for them."])
 
 
-def catering_receivables():
+def catering_receivables(client=None):
     rows = [{"invoice": r["Invoice no"], "client": r["Client"], "due": r["Due date"], "balance": money(r["Balance"]),
-             "_row": r["_row"]} for r in table("catering_invoices") if money(r["Balance"]) > 0]
+             "_row": r["_row"]} for r in table("catering_invoices") if money(r["Balance"]) > 0 and client in (None, r["Client"])]
     late = [r for r in rows if day(r["due"]) < AS_OF]
     rows.sort(key=lambda r: r["balance"], reverse=True)
     return _result({"outstanding": sum((r["balance"] for r in rows), ZERO),
@@ -187,10 +187,22 @@ def petty_cash(month=None, outlet_name=None):
 
 
 def cash_differences(month=None, outlet_name=None):
-    rows = _dated("cash_upi_variance", month, outlet_name)
-    return _result({"cash_difference": _total(rows, "Cash difference"), "upi_difference": _total(rows, "UPI difference"),
-                    "net_difference": _total(rows, "Net difference"), "days_listed": len(rows)},
-                   sources=[_source("Cash-UPI variance", rows)], notes=["A negative figure means money was short."])
+    found = _dated("cash_upi_variance", month, outlet_name)
+    columns = (("cash", "Cash difference"), ("upi", "UPI difference"), ("net", "Net difference"))
+    rows = []
+    for name in _outlet_names():
+        mine = [r for r in found if outlet(r["Outlet"]) == name]           # misspelled names merge here
+        if mine:
+            rows.append({"outlet": name, **{k: _total(mine, c) for k, c in columns}})
+    rows.sort(key=lambda r: r["cash"])
+    notes = ["A negative figure means money was short."]
+    if any(r["Outlet"] not in _outlet_names() for r in found):
+        notes.append("Some rows spell an outlet differently or use its code; they are counted under the right outlet.")
+    return _result({"cash_difference": _total(found, "Cash difference"), "upi_difference": _total(found, "UPI difference"),
+                    "net_difference": _total(found, "Net difference"), "days_listed": len(found),
+                    "worst_outlet": rows[0]["outlet"] if rows else "none",
+                    "worst_cash": rows[0]["cash"] if rows else ZERO}, rows,
+                   [_source("Cash-UPI variance", found)], notes)
 
 
 def data_warnings():

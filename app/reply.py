@@ -83,7 +83,8 @@ def _cash(r, a):
 
 def _catering(r, a):
     f = r["facts"]
-    return [f"Catering clients owe {rs(f['outstanding'])} on {f['invoices']} invoices; {rs(f['overdue'])} is past due."] + \
+    return [f"{a.get('client') or 'Catering clients'}: outstanding {rs(f['outstanding'])} on {f['invoices']} invoices; "
+            f"{rs(f['overdue'])} is past due."] + \
         [f"{x['client']} ({x['invoice']}): {rs(x['balance'])}, due {x['due']}" for x in r["rows"]]
 
 
@@ -95,9 +96,13 @@ def _petty(r, a):
 
 def _differences(r, a):
     f = r["facts"]
-    return [f"Closing differences {a.get('outlet_name') or 'all outlets'}, {a.get('month') or 'Sep to Nov 2026'} "
-            f"({f['days_listed']} outlet-days listed):",
-            f"Cash {rs(f['cash_difference'])}, UPI {rs(f['upi_difference'])}, net {rs(f['net_difference'])}."]
+    lines = [f"Closing differences {a.get('outlet_name') or 'all outlets'}, {a.get('month') or 'Sep to Nov 2026'} "
+             f"({f['days_listed']} outlet-days listed):",
+             f"Cash {rs(f['cash_difference'])}, UPI {rs(f['upi_difference'])}, net {rs(f['net_difference'])}."]
+    if len(r["rows"]) > 1:
+        lines = [f"Largest cash shortage: {f['worst_outlet']}, {rs(f['worst_cash'])}."] + lines + \
+            [f"{x['outlet']}: cash {rs(x['cash'])}, net {rs(x['net'])}" for x in r["rows"]]
+    return lines
 
 
 def _warnings(r, a):
@@ -114,7 +119,33 @@ TEMPLATES = {"sales": _sales, "outlet_ranking": _ranking, "aggregator": _aggrega
              "petty_cash": _petty, "cash_differences": _differences, "data_warnings": _warnings, "aggregator_dues": _dues}
 
 
-def render(tool, args, result):
+MORE = 'Send "details" for the {what}.'
+
+
+def _short_aggregator(r, a):
+    f = r["facts"]
+    where = f" ({a['outlet_name']})" if a.get("outlet_name") else ""
+    lines = [f"{a['name']} paid {rs(f['received'])} in {a['month']}{where}."]
+    if f["expected_minus_received"]:
+        lines.append(f"That is {rs(f['expected_minus_received'])} less than expected.")
+    return lines + [MORE.format(what="breakdown and match with sales"), "Source: Aggregator payouts"]
+
+
+def _short_ranking(r, a):
+    return _ranking(r, a)[:1] + [MORE.format(what="full ranking"), "Source: Daily sales"]
+
+
+def _short_cash(r, a):
+    return [f"Bank balance on 30 Nov 2026: {rs(r['facts']['bank_balance'])}.",
+            MORE.format(what="effect of paying vendors"), "Source: Bank statement"]
+
+
+SHORT = {"aggregator": _short_aggregator, "outlet_ranking": _short_ranking, "cash_position": _short_cash}
+
+
+def render(tool, args, result, detail=True):
+    if not detail and tool in SHORT:
+        return "\n".join(SHORT[tool](result, args))
     lines = TEMPLATES[tool](result, args)
     lines += [""] + result["notes"] + ["Source: " + "; ".join(result["sources"])]
     return "\n".join(lines)

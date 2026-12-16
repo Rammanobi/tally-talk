@@ -22,11 +22,13 @@ class Choice(BaseModel):
     aggregator: Optional[Literal["Swiggy", "Zomato"]] = None
     both_aggregators: bool = False
     vendor: Optional[str] = Field(None, description="Vendor name as the user wrote it")
+    client: Optional[str] = Field(None, description="Leave empty; set by code")
     overdue_only: bool = False
     worst: bool = False
     by_orders: bool = False
     unsupported: Optional[str] = Field(None, description="Why the data cannot answer, if it cannot")
     remember: list[str] = Field(default_factory=list, description="Preferences the user asks to be kept")
+    detail: bool = Field(False, description="Leave false; set by code")
 
 
 SYSTEM = """You route questions about a Bengaluru restaurant chain's accounts to one calculation. Data: 1 Sep to
@@ -50,7 +52,7 @@ CHANNELS = {"dine": "Dine-in", "takeaway": "Takeaway", "take away": "Takeaway", 
 KEYWORDS = (                                                    # first match wins
     ("data_warnings", r"messy|gstin|data (problem|issue|quality|warning)"),
     ("petty_cash", r"petty"),
-    ("cash_differences", r"mismatch|difference|variance|short at closing"),
+    ("cash_differences", r"mismatch|difference|variance|shortage|cash short|short at closing"),
     ("aggregator_dues", r"(swiggy|zomato|aggregator|payout).*(pending|owe|not (yet )?(been )?(received|paid)|outstanding|due\b|missing)"
                         r"|(pending|missing|not received).*(swiggy|zomato|payout)"),
     ("catering_receivables", r"(catering|client).*(owe|due|pending|receiv|unpaid|outstanding)|(owe|owes) us"),
@@ -68,6 +70,7 @@ OUTSIDE = (                                                     # asked for some
     (r"\b(yesterday|today|last week|this month|daily)\b|\b\d{1,2}(st|nd|rd|th)?\s+(sep|oct|nov)|"
      r"\b(sep|sept|oct|nov|september|october|november)\s+\d{1,2}\b",
      "I can only total whole months (September, October or November 2026), not single days or weeks"),
+    (r"\b(ratings?|reviews?|\d-star|stars?)\b", "there are no ratings or reviews in this data"),
     (r"\b(mumbai|delhi|chennai|hyderabad|pune|mysore|marathahalli)\b", "there is no outlet there"),
     (r"\bgst\b(?!.*commission)(?=.*\b(owe|pay|paid|due|payable|liability)\b)|\b(owe|pay|paid|due)\b.*\bgst\b(?!.*commission)",
      "GST payable is not something I calculate yet"),
@@ -77,6 +80,15 @@ OUTSIDE = (                                                     # asked for some
 )
 GENERIC_FIRST = {"sri", "shree", "green", "the"}
 FOLLOW_UP = r"^\W*(and|now|also|then|what about|how about|same)\b"
+ASKS_DETAIL = (r"\b(match\w*|tally|reconcil\w*|details?|break ?(it )?down|breakup|why|deduct\w*|commission|expected|short|"
+               r"compare|vs|full|all|list|rank\w*|each|every|sales|outlets|vendors?|pay (them|all)|paying|overdue)\b")
+MORE_PLEASE = r"^\W*((show|give|send)( me)? )?(the )?(details?|full (list|ranking)|breakdown|break (it )?down|why)\W*$"
+
+
+def wants_detail(text, previous):
+    """Short answer unless the question asks for more; "and for ...?" keeps the previous level."""
+    low = text.lower()
+    return bool(re.search(ASKS_DETAIL, low) or (re.search(FOLLOW_UP, low) and previous.get("detail")))
 
 
 def _words(text):
@@ -113,7 +125,14 @@ def outside_data(text):
     low = text.lower()
     if re.search(r"bank|balance", low) and _outlets(text):
         return "the bank account is for the whole company, not one outlet"
-    return next((why for pattern, why in OUTSIDE if re.search(pattern, low)), None)
+    return ". Also, ".join(why for pattern, why in OUTSIDE if re.search(pattern, low)) or None
+
+
+def client_in(text):
+    """The catering client the text names, matched on the first word of the client's name."""
+    low = text.lower()
+    return next((r["Client"] for r in table("catering_invoices")
+                 if re.search(rf"\b{re.escape(r['Client'].split()[0].lower())}\b", low)), None)
 
 
 def _outlets(text):
@@ -135,6 +154,8 @@ def keyword_choice(text, previous):
     channel = next((v for k, v in CHANNELS.items() if k in low), None)
     tool = next((t for t, pattern in KEYWORDS if re.search(pattern, low)), None)
     vendor = _vendor_in(text)
+    if client_in(text) and tool in (None, "vendor_payables", "cash_position"):      # a catering client is named
+        tool = "catering_receivables"
     if vendor and tool in (None, "cash_position", "vendor_payables", "sales"):
         tool = "vendor_payables"
     short = bool(re.search(FOLLOW_UP, low)) or len(low.split()) <= 3
@@ -152,7 +173,9 @@ def keyword_choice(text, previous):
                   worst=bool(re.search(r"\b(worst|lowest|weakest)\b", low)), by_orders="orders" in low)
 
 
-def choose(text, previous, llm=None, facts="none", summary="none"):
+def choose(text, previous, llm=None, facts="none", summary="none", feedback=""):
+    if previous and re.search(MORE_PLEASE, text.lower()):     # same question again, in full
+        return Choice(**{**previous, "detail": True})
     why = outside_data(text)                                    # checked in code, whatever the model says
     if why:
         return Choice(unsupported=why)
@@ -160,6 +183,8 @@ def choose(text, previous, llm=None, facts="none", summary="none"):
         try:
             system = SYSTEM.format(outlets=", ".join(tools._outlet_names()), previous=previous or "none",
                                    facts=facts, summary=summary)
+            if feedback:
+                system += f"\nYour last choice missed this, fix it: {feedback}"
             return llm.with_structured_output(Choice).invoke([("system", system), ("user", text)])
         except Exception as e:
             print("router: model failed, using keywords:", type(e).__name__, flush=True)

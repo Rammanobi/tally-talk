@@ -73,7 +73,7 @@ def send_pdf(api, db, chat_id):
     answer = history[i][1]
     if last:
         c = agent.router.Choice(**last)
-        answer = agent.answer(c)
+        answer = agent.answer(c)                               # a file always gets the full version
     api("sendDocument", chat_id=chat_id, files={"document": ("answer.pdf", make_pdf(question, answer), "application/pdf")})
 
 
